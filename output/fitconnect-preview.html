@@ -1,0 +1,157 @@
+<style>
+#fc-preview{--fc-bg:#0b1220;--fc-panel:#141e2e;--fc-card:#1b283a;--fc-line:#34445b;--fc-text:#f4f7fb;--fc-muted:#b6c2d2;--fc-lime:#c6f44b;color:var(--fc-text);font:400 14px/1.6 ui-sans-serif,system-ui,sans-serif;width:100%;color-scheme:dark}
+#fc-preview *{box-sizing:border-box}
+#fc-preview [hidden]{display:none!important}
+#fc-preview h1,#fc-preview h2,#fc-preview h3,#fc-preview p{margin:0}
+#fc-preview button,#fc-preview input,#fc-preview select{font:inherit}
+#fc-preview button,#fc-preview select{min-height:44px}
+#fc-preview button{cursor:inherit}
+#fc-preview button:focus-visible,#fc-preview input:focus-visible,#fc-preview select:focus-visible{outline:3px solid var(--fc-lime);outline-offset:3px}
+#fc-preview .fc-window{background:var(--fc-bg);border-radius:16px;overflow:hidden;border:1px solid var(--fc-line)}
+#fc-preview .fc-note{background:var(--fc-panel);color:var(--fc-muted);font-size:12px;padding:9px 24px;border-bottom:1px solid var(--fc-line);padding-right:100px}
+#fc-preview .fc-dot{display:inline-block;width:7px;height:7px;background:var(--fc-lime);border-radius:50%;margin-right:6px}
+#fc-preview .fc-nav{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 24px;border-bottom:1px solid var(--fc-line)}
+#fc-preview .fc-brand{border:0;background:none;color:var(--fc-text);font-size:21px;font-weight:800;letter-spacing:-1px;padding:0}
+#fc-preview .fc-brand span{color:var(--fc-lime)}
+#fc-preview .fc-navlinks{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+#fc-preview .fc-link{border:0;color:var(--fc-muted);background:transparent;padding:8px 12px;border-radius:8px}
+#fc-preview .fc-link[aria-pressed=true]{color:var(--fc-lime);background:var(--fc-panel)}
+#fc-preview .fc-main{padding:28px}
+#fc-preview .fc-hero{display:grid;grid-template-columns:1.4fr 1fr;gap:24px;align-items:center;padding:14px 0 30px}
+#fc-preview .fc-eyebrow{color:var(--fc-lime);text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;margin-bottom:14px}
+#fc-preview h1{font-size:clamp(36px,5.8vw,62px);line-height:1.04;letter-spacing:-2px;font-weight:800;margin-bottom:18px}
+#fc-preview h1 em{color:var(--fc-lime);font-style:normal}
+#fc-preview .fc-sub{color:var(--fc-muted);max-width:480px}
+#fc-preview .fc-art{min-height:270px;border-radius:16px;background:linear-gradient(145deg,var(--fc-card),var(--fc-bg));position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#fc-preview .fc-art:before{content:'';position:absolute;width:160px;height:320px;transform:rotate(28deg);border:1px solid var(--fc-line);border-radius:100px}
+#fc-preview .fc-art:after{content:'';position:absolute;width:245px;height:380px;transform:rotate(28deg);border:1px solid var(--fc-line);border-radius:150px}
+#fc-preview .fc-art-word{position:relative;z-index:1;transform:rotate(-9deg);font-size:48px;font-weight:900;line-height:1;letter-spacing:-3px;color:var(--fc-lime)}
+#fc-preview .fc-art-word span{display:block;color:var(--fc-text)}
+#fc-preview .fc-art-tag{position:absolute;bottom:16px;left:18px;color:var(--fc-muted);font-size:11px;z-index:1}
+#fc-preview .fc-search{background:var(--fc-panel);border:1px solid var(--fc-line);border-radius:12px;padding:16px;display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+#fc-preview label{display:flex;flex-direction:column;gap:5px;color:var(--fc-muted);font-size:12px}
+#fc-preview .fc-location{flex:1;min-width:150px}
+#fc-preview input,#fc-preview select{background:var(--fc-bg);color:var(--fc-text);border:1px solid var(--fc-line);border-radius:8px;padding:10px 12px;min-width:0}
+#fc-preview .fc-btn{background:var(--fc-lime);color:var(--fc-bg);border:1px solid transparent;padding:10px 18px;border-radius:8px;font-weight:700}
+#fc-preview .fc-secondary{background:transparent;border-color:var(--fc-line);color:var(--fc-text)}
+#fc-preview .fc-sectionhead{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0 14px}
+#fc-preview h2{font-size:22px;letter-spacing:-.5px;font-weight:700}
+#fc-preview h3{font-size:16px;font-weight:700}
+#fc-preview .fc-small{font-size:12px;color:var(--fc-muted)}
+#fc-preview .fc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+#fc-preview .fc-two{grid-template-columns:repeat(2,minmax(0,1fr))}
+#fc-preview .fc-card{background:var(--fc-panel);border:1px solid var(--fc-line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+#fc-preview .fc-icon{display:flex;align-items:center;justify-content:center;background:var(--fc-card);color:var(--fc-lime);width:40px;height:40px;border-radius:10px;margin-bottom:8px}
+#fc-preview .fc-tag{display:inline-flex;align-self:flex-start;border:1px solid var(--fc-line);padding:3px 8px;border-radius:5px;font-size:11px;color:var(--fc-muted)}
+#fc-preview .fc-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+#fc-preview .fc-filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+#fc-preview .fc-chip{border:1px solid var(--fc-line);border-radius:24px;padding:7px 13px;background:var(--fc-panel);color:var(--fc-text);font-size:12px}
+#fc-preview .fc-chip[aria-pressed=true]{color:var(--fc-bg);background:var(--fc-lime);border-color:var(--fc-lime)}
+#fc-preview .fc-sample-image{height:100px;border-radius:8px;background:repeating-linear-gradient(135deg,transparent,transparent 20px,var(--fc-line) 21px,transparent 22px),var(--fc-card);display:flex;align-items:center;justify-content:center;color:var(--fc-muted);font-size:12px}
+#fc-preview .fc-card .fc-btn{margin-top:auto;align-self:flex-start}
+#fc-preview .fc-footer{margin-top:24px;border-top:1px solid var(--fc-line);padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--fc-muted);font-size:11px}
+#fc-preview .fc-stage-status{padding:12px 0 0;color:var(--fc-muted);font-size:12px;min-height:32px}
+#fc-preview .fc-steps{display:grid;gap:0;margin-top:15px}
+#fc-preview .fc-step{display:flex;gap:15px;align-items:start;padding:14px 0;border-top:1px solid var(--fc-line)}
+#fc-preview .fc-number{border-radius:50%;background:var(--fc-card);color:var(--fc-lime);min-width:28px;height:28px;display:flex;align-items:center;justify-content:center;font-size:12px}
+#fc-preview .fc-empty{padding:24px 0;border-top:1px solid var(--fc-line);color:var(--fc-muted)}
+#fc-preview .fc-topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#fc-preview .fc-role-label{min-width:170px}
+#fc-preview .fc-compare{margin-top:18px;padding:16px;border:1px solid var(--fc-line);border-radius:12px;background:var(--fc-card)}
+#fc-preview table{width:100%;border-collapse:collapse;text-align:left;font-size:12px}
+#fc-preview th,#fc-preview td{padding:10px 6px;border-bottom:1px solid var(--fc-line);overflow-wrap:anywhere}
+@media(max-width:650px){#fc-preview .fc-hero{grid-template-columns:1fr}#fc-preview .fc-art{min-height:145px}#fc-preview .fc-art-word{font-size:36px}#fc-preview .fc-main{padding:18px}#fc-preview .fc-nav{padding:12px 18px;gap:8px}#fc-preview .fc-navlinks{margin-left:0;width:100%;gap:0}#fc-preview .fc-link{padding:7px 9px;font-size:12px}#fc-preview .fc-grid{grid-template-columns:1fr}#fc-preview h1{font-size:40px}#fc-preview .fc-note{padding-left:18px}#fc-preview .fc-search .fc-btn{width:100%}}
+</style>
+<div id="fc-preview" aria-label="FitConnect proposed frontend, interactive concept">
+  <div class="fc-window">
+    <div class="fc-note"><span class="fc-dot"></span>DESIGN PREVIEW · Sample content · No live services</div>
+    <nav class="fc-nav" aria-label="FitConnect preview navigation">
+      <button type="button" class="fc-brand cursor-interaction" data-page="home" aria-label="FitConnect home">fit<span>connect</span>↗</button>
+      <div class="fc-navlinks">
+        <button type="button" class="fc-link cursor-interaction" data-page="gyms" aria-pressed="false">Find gyms</button>
+        <button type="button" class="fc-link cursor-interaction" data-page="trainers" aria-pressed="false">Trainers</button>
+        <button type="button" class="fc-link cursor-interaction" data-page="dietitians" aria-pressed="false">Dietitians</button>
+        <button type="button" class="fc-link cursor-interaction" data-page="dashboard" aria-pressed="false">Your space</button>
+      </div>
+    </nav>
+    <main class="fc-main">
+      <section data-screen="home">
+        <div class="fc-hero">
+          <div>
+            <div class="fc-eyebrow">Your city. Your pace. Your people.</div>
+            <h1>Find your place.<br><em>Build your strength.</em></h1>
+            <p class="fc-sub">Discover gyms, connect with fitness professionals, and make a routine that fits your life.</p>
+          </div>
+          <div class="fc-art" aria-hidden="true"><div class="fc-art-word">MOVE<span>BETTER.</span></div><span class="fc-art-tag">THE FITCONNECT WAY</span></div>
+        </div>
+        <form class="fc-search" id="fc-search">
+          <label class="fc-location" for="fc-location">City, area or PIN code<input id="fc-location" placeholder="e.g. Bengaluru or 560001" autocomplete="off" maxlength="120"></label>
+          <button class="fc-btn cursor-interaction" type="submit">Explore gyms ↗</button>
+          <button class="fc-btn fc-secondary cursor-interaction" id="fc-location-preview" type="button">Use my location</button>
+        </form>
+        <div class="fc-sectionhead"><h2>A stronger routine starts here</h2><span class="fc-small">Explore the proposed experience</span></div>
+        <div class="fc-grid">
+          <article class="fc-card"><div class="fc-icon"><i data-lucide="dumbbell" aria-hidden="true"></i></div><h3>A gym that fits you</h3><p class="fc-small">Location search, clear membership terms, comparisons and partner-confirmed trials.</p><button class="fc-btn fc-secondary cursor-interaction" data-page="gyms" type="button">Explore layout</button></article>
+          <article class="fc-card"><div class="fc-icon"><i data-lucide="activity" aria-hidden="true"></i></div><h3>Support that moves you</h3><p class="fc-small">Trainer profiles, reviewed credentials, availability and private consultations.</p><button class="fc-btn fc-secondary cursor-interaction" data-page="trainers" type="button">Meet the experience</button></article>
+          <article class="fc-card"><div class="fc-icon"><i data-lucide="utensils" aria-hidden="true"></i></div><h3>Food for your everyday</h3><p class="fc-small">Editable Indian meal suggestions, dietary preferences and qualified dietitian review.</p><button class="fc-btn fc-secondary cursor-interaction" data-page="dietitians" type="button">Explore nutrition</button></article>
+        </div>
+      </section>
+      <section data-screen="gyms" hidden>
+        <div class="fc-topline"><div><div class="fc-eyebrow">Find your training ground</div><h2>Gym discovery</h2><p class="fc-small" id="fc-area-label">Sample layouts · No real listings</p></div><button class="fc-btn fc-secondary cursor-interaction" data-page="home" type="button">Change location</button></div>
+        <div class="fc-filters" aria-label="Sample gym layout filters">
+          <button class="fc-chip cursor-interaction" data-filter="all" aria-pressed="true" type="button">All sample cards</button>
+          <button class="fc-chip cursor-interaction" data-filter="strength" aria-pressed="false" type="button">Strength equipment</button>
+          <button class="fc-chip cursor-interaction" data-filter="women" aria-pressed="false" type="button">Women-only</button>
+        </div>
+        <div class="fc-grid fc-two">
+          <article class="fc-card" data-gym="strength"><div class="fc-sample-image">Partner photography goes here</div><span class="fc-tag">SYNTHETIC EXAMPLE A</span><h3>Sample strength studio</h3><p class="fc-small">Strength equipment · Example layout only</p><p class="fc-small">Price, rating and distance: not provided</p><div class="fc-row"><button class="fc-btn fc-secondary cursor-interaction" data-detail="Sample strength studio" type="button">View profile</button><label class="fc-row"><input type="checkbox" data-compare="A">Compare</label></div></article>
+          <article class="fc-card" data-gym="women"><div class="fc-sample-image">Partner photography goes here</div><span class="fc-tag">SYNTHETIC EXAMPLE B</span><h3>Sample women-only studio</h3><p class="fc-small">Women-only facility · Example layout only</p><p class="fc-small">Price, rating and distance: not provided</p><div class="fc-row"><button class="fc-btn fc-secondary cursor-interaction" data-detail="Sample women-only studio" type="button">View profile</button><label class="fc-row"><input type="checkbox" data-compare="B">Compare</label></div></article>
+        </div>
+        <div id="fc-comparison" class="fc-compare" hidden><h3>Compare selected examples</h3><table><caption class="fc-small">Concept comparison · No verified marketplace data</caption><thead><tr><th>Field</th><th id="fc-compare-title">Selected examples</th></tr></thead><tbody><tr><th>Membership prices</th><td>Awaiting owner-confirmed terms</td></tr><tr><th>Ratings and opening hours</th><td>Not provided</td></tr><tr><th>Trial availability</th><td>Only shown when partner inventory confirms it</td></tr></tbody></table></div>
+      </section>
+      <section data-screen="detail" hidden>
+        <div class="fc-eyebrow">Gym profile · Synthetic example</div><h2 id="fc-detail-name">Sample gym</h2>
+        <div class="fc-sectionhead"><span class="fc-tag">Independent partner information and external data remain separate</span></div>
+        <div class="fc-grid fc-two"><article class="fc-card"><h3>Overview & facilities</h3><p class="fc-small">Address, directions, owner-supplied photos, opening hours, equipment and facilities will appear with source and verification dates.</p></article><article class="fc-card"><h3>Memberships & trials</h3><p class="fc-small">Prices are currently unknown. No partner trial inventory is connected, so no trial can be booked in this preview.</p></article></div>
+        <div class="fc-sectionhead"><h3>Genuine reviews</h3></div><p class="fc-empty">No reviews in this concept. Real reviews will require an eligible completed booking and moderation.</p><button class="fc-btn fc-secondary cursor-interaction" data-page="gyms" type="button">Back to discovery</button>
+      </section>
+      <section data-screen="professional" hidden>
+        <div class="fc-eyebrow">Find your support system</div><h2 id="fc-pro-title">Personal trainers</h2><p class="fc-small">Profile and booking concepts · No real professionals listed</p>
+        <div class="fc-sectionhead"><h3 id="fc-pro-subtitle">Choose support for your goals</h3><span class="fc-tag">Languages · Format · Availability · Rates</span></div>
+        <div class="fc-grid fc-two"><article class="fc-card"><div class="fc-icon"><i data-lucide="user-round" aria-hidden="true"></i></div><span class="fc-tag">SYNTHETIC PROFILE</span><h3 id="fc-pro-name">Sample trainer</h3><p class="fc-small" id="fc-pro-description">Specialties, experience, languages and transparent session rates belong here.</p><p class="fc-small">Credentials: not verified · Rates: not supplied</p><button id="fc-book-flow" class="fc-btn cursor-interaction" type="button">Explore booking steps</button></article><article class="fc-card"><h3>How booking will work</h3><div class="fc-steps"><div class="fc-step"><span class="fc-number">1</span><div>Select a service<p class="fc-small">Reviewed profile, duration, rate and format.</p></div></div><div class="fc-step"><span class="fc-number">2</span><div>Choose an available time<p class="fc-small">Your timezone, cancellation rules and conflict checks.</p></div></div><div class="fc-step"><span class="fc-number">3</span><div>Confirm & connect privately<p class="fc-small">Booking history and eligible one-to-one chat.</p></div></div></div></article></div>
+      </section>
+      <section data-screen="dashboard" hidden>
+        <div class="fc-topline"><div><div class="fc-eyebrow">Your space</div><h2 id="fc-dash-title">Your fitness, together.</h2></div><label class="fc-role-label" for="fc-role">Preview a dashboard<select id="fc-role"><option value="user">Fitness user</option><option value="owner">Gym owner / manager</option><option value="professional">Fitness professional</option><option value="admin">Administrator</option></select></label></div>
+        <div class="fc-sectionhead"><span class="fc-small">Proposed dashboard · No account connected</span></div>
+        <div class="fc-grid" id="fc-dashboard-cards"></div>
+      </section>
+      <div class="fc-stage-status" id="fc-status" role="status" aria-live="polite"></div>
+      <footer class="fc-footer"><span>FITCONNECT · Built around your next step.</span><span>Privacy first · Transparent sources · India first</span></footer>
+    </main>
+  </div>
+</div>
+<script>
+(function(){
+const root=document.getElementById('fc-preview');
+const status=root.querySelector('#fc-status');
+const state={page:'home',role:'user',filter:'all',area:''};
+const saved=window.openai&&window.openai.widgetState;
+const roles={user:['Bookings & saved places|Upcoming trials, professional sessions, cancellation and favorites.','Private consultations|Booking-eligible messages, history and read receipts.','Plans & privacy|Editable meal/workout plans, consent, sharing, export and deletion.'],owner:['Authorized gyms|Branch-specific listing access, photos, facilities and owner-confirmed prices.','Trial inventory|Packages, availability, capacity and attendee status.','Claims & team|Ownership review, scoped staff access and application status.'],professional:['Appointments|Sessions, booking history, cancellations and disputes.','Services & schedule|Rates, recurring hours, time off, languages and delivery formats.','Clients & reviews|Private chat and explicitly shared plans; dietitian review for qualified dietitians.'],admin:['Verification queues|Ownership claims, professional credentials and listing decisions.','Trust & payments|Genuine review moderation, reports, disputes and payment exceptions.','Audit & insights|Scoped admin actions, privacy requests and aggregate marketplace reporting.']};
+function persist(){if(window.openai&&window.openai.setWidgetState)window.openai.setWidgetState({modelContent:{previewPage:state.page,dashboardRole:state.role},privateContent:{filter:state.filter,area:state.area}}).catch(function(){});}
+function dashboard(){const container=root.querySelector('#fc-dashboard-cards');container.replaceChildren();roles[state.role].forEach(function(item){const parts=item.split('|');const article=document.createElement('article');article.className='fc-card';const h=document.createElement('h3');h.textContent=parts[0];const p=document.createElement('p');p.className='fc-small';p.textContent=parts[1];article.append(h,p);container.append(article);});root.querySelector('#fc-role').value=state.role;}
+function filter(){root.querySelectorAll('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.filter===state.filter));});root.querySelectorAll('[data-gym]').forEach(function(card){card.hidden=state.filter!=='all'&&state.filter!==card.dataset.gym;});}
+function show(page){const valid=['home','gyms','trainers','dietitians','dashboard','detail'];state.page=valid.includes(page)?page:'home';const screen=(state.page==='trainers'||state.page==='dietitians')?'professional':state.page;root.querySelectorAll('[data-screen]').forEach(function(el){el.hidden=el.dataset.screen!==screen;});root.querySelectorAll('.fc-nav [data-page]').forEach(function(el){if(el.classList.contains('fc-link'))el.setAttribute('aria-pressed',String(el.dataset.page===state.page));});const diet=state.page==='dietitians';root.querySelector('#fc-pro-title').textContent=diet?'Qualified dietitians':'Personal trainers';root.querySelector('#fc-pro-name').textContent=diet?'Sample dietitian':'Sample trainer';root.querySelector('#fc-pro-subtitle').textContent=diet?'Make familiar food part of your routine':'Choose support for your goals';root.querySelector('#fc-pro-description').textContent=diet?'Dietary preferences, Indian meal suggestions and consent-based plan reviews belong here.':'Specialties, experience, languages and transparent session rates belong here.';root.querySelector('#fc-area-label').textContent=state.area?'Example search: '+state.area+' · Synthetic cards only':'Sample layouts · No real listings';status.textContent='';dashboard();filter();}
+root.querySelectorAll('[data-page]').forEach(function(b){b.addEventListener('click',function(){show(b.dataset.page);persist();});});
+root.querySelector('#fc-search').addEventListener('submit',function(e){e.preventDefault();const input=root.querySelector('#fc-location');if(!input.value.trim()){status.textContent='Enter a city, area or PIN code to explore the sample results layout.';input.focus();return;}state.area=input.value.trim();show('gyms');persist();});
+root.querySelector('#fc-location-preview').addEventListener('click',function(){status.textContent='In the working app, this action will request location permission. This concept does not access your location.';});
+root.querySelectorAll('[data-filter]').forEach(function(b){b.addEventListener('click',function(){state.filter=b.dataset.filter;filter();status.textContent='Sample cards filtered. Live gym filtering is not connected.';persist();});});
+root.querySelectorAll('[data-detail]').forEach(function(b){b.addEventListener('click',function(){root.querySelector('#fc-detail-name').textContent=b.dataset.detail;show('detail');persist();});});
+root.querySelectorAll('[data-compare]').forEach(function(box){box.addEventListener('change',function(){const checked=Array.from(root.querySelectorAll('[data-compare]:checked'));root.querySelector('#fc-comparison').hidden=checked.length===0;root.querySelector('#fc-compare-title').textContent=checked.map(function(item){return 'Example '+item.dataset.compare;}).join(' & ');status.textContent=checked.length+' example'+(checked.length===1?'':'s')+' selected. The working product will compare up to three gyms.';});});
+root.querySelector('#fc-role').addEventListener('change',function(e){state.role=e.target.value;dashboard();status.textContent='Dashboard concept switched. This does not grant any real account permissions.';persist();});
+root.querySelector('#fc-book-flow').addEventListener('click',function(){status.textContent='Booking requires a verified professional and confirmed availability. No appointment or payment is created in this concept.';});
+function restore(snapshot){if(!snapshot)return;const model=snapshot.modelContent||{};const priv=snapshot.privateContent||{};if(Object.prototype.hasOwnProperty.call(roles,model.dashboardRole))state.role=model.dashboardRole;if(['all','strength','women'].includes(priv.filter))state.filter=priv.filter;if(typeof priv.area==='string')state.area=priv.area.slice(0,120);show(model.previewPage||'home');root.querySelector('#fc-location').value=state.area;}
+show('home');restore(saved);
+window.addEventListener('openai:set_globals',function(event){if(event.detail&&event.detail.globals&&event.detail.globals.widgetState)restore(event.detail.globals.widgetState);});
+if(globalThis.Tweak){const design={accent:'#c6f44b',radius:16};const tweak=new Tweak({container:root,onChange:function(){root.style.setProperty('--fc-lime',design.accent);root.querySelector('.fc-window').style.borderRadius=design.radius+'px';}});tweak.addColorPicker(design,'accent',{label:'Brand accent',reference:'--fc-lime'});tweak.addSlider(design,'radius',{label:'Window corners',min:0,max:24,unit:'px'});}
+})();
+</script>

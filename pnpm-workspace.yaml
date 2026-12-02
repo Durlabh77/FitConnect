@@ -1,0 +1,14 @@
+packages:
+  - apps/*
+  - packages/*
+
+engineStrict: true
+saveExact: true
+autoInstallPeers: false
+storeDir: .pnpm-store
+cacheDir: .tools/pnpm-cache
+allowBuilds:
+  '@prisma/engines': true
+  '@tailwindcss/oxide': true
+  esbuild: true
+  prisma: true

@@ -1,0 +1,17 @@
+node_modules/
+.pnpm-store/
+.tools/
+.local/
+.env
+.env.*
+!.env.example
+dist/
+build/
+.react-router/
+apps/api/src/generated/
+test-results/
+playwright-report/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store

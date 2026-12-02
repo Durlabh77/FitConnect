@@ -1,0 +1,12 @@
+docs/archive/
+output/
+.tools/
+.local/
+node_modules/
+pnpm-lock.yaml
+apps/api/src/generated/
+dist/
+build/
+.react-router/
+playwright-report/
+test-results/

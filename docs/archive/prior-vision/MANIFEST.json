@@ -1,0 +1,45 @@
+{
+    "status":  "Superseded planning; historical instructions only",
+    "files":  [
+                  {
+                      "originalPath":  "AGENTS.md",
+                      "sha256":  "1F78901EB5CD6EC202417F789A4608768DB2EDE56E2C0FF452DFE8227B246F3B"
+                  },
+                  {
+                      "originalPath":  "PLANS.md",
+                      "sha256":  "CBB8182DFCCB1D77F5C00E52113A1E51508DDCFCDC5D67273B4C94E45448EB5D"
+                  },
+                  {
+                      "originalPath":  "docs/ARCHITECTURE.md",
+                      "sha256":  "A9CE181B316BC81A64AC96C033FD2519AD960A4EFC8CBF56A6B2FE86238A8466"
+                  },
+                  {
+                      "originalPath":  "frontend/docs/PRD.md",
+                      "sha256":  "737E78DC77230AB3D94F620E35E2D4AAF3223A5B6E96ED36DD9C8BF34C9C614E"
+                  },
+                  {
+                      "originalPath":  "backend/docs/API.md",
+                      "sha256":  "2F38CB21B9DF954844A0260011556790A6865A14B5062B7C956FA39CDAE4E10A"
+                  },
+                  {
+                      "originalPath":  "backend/docs/DATABASE.md",
+                      "sha256":  "4A000C9C2F76FC0FCEAC6E7C26E29A3129CEDA7043D44FA1561524B126106E98"
+                  },
+                  {
+                      "originalPath":  "backend/docs/SECURITY.md",
+                      "sha256":  "902535D746584643D5B1E5BF434CFCD129F1FFCE7FF15C2118F52F11AA8BAEAB"
+                  },
+                  {
+                      "originalPath":  "frontend/.env.example",
+                      "sha256":  "B36BB0D1F4C1B5E08BE9A774394959CD57508EA43123BDAC382BD9CEE1BAB5F0"
+                  },
+                  {
+                      "originalPath":  "backend/.env.example",
+                      "sha256":  "BF75FD7A17B62BA3E5178D37036668846AC9D3A727CB00B31EA378041FD2F1F8"
+                  }
+              ],
+    "preservedPreview":  {
+                             "path":  "output/fitconnect-preview.html",
+                             "sha256":  "A8CAD08E848F33E913C420AF899D8994FCB135BD090AA34876FAA41109AA565C"
+                         }
+}

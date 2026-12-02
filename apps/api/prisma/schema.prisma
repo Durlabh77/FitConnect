@@ -1,0 +1,59 @@
+generator client {
+  provider = "prisma-client"
+  output = "../src/generated/prisma"
+  moduleFormat = "esm"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+  DELETED
+}
+
+enum Role {
+  USER
+  OWNER
+  TRAINER
+  DIETITIAN
+  ADMIN
+}
+
+model User {
+  id               String     @id @default(uuid()) @db.Uuid
+  normalizedEmail  String?    @unique @map("normalized_email")
+  passwordHash     String?    @map("password_hash")
+  displayName      String     @map("display_name")
+  status           UserStatus @default(ACTIVE)
+  adultAttestedAt  DateTime?  @map("adult_attested_at") @db.Timestamptz(3)
+  emailVerifiedAt  DateTime?  @map("email_verified_at") @db.Timestamptz(3)
+  createdAt        DateTime   @default(now()) @map("created_at") @db.Timestamptz(3)
+  updatedAt        DateTime   @updatedAt @map("updated_at") @db.Timestamptz(3)
+  roles            UserRole[]
+
+  @@index([status])
+  @@map("users")
+}
+
+model UserRole {
+  userId      String   @map("user_id") @db.Uuid
+  role        Role
+  grantedAt   DateTime @default(now()) @map("granted_at") @db.Timestamptz(3)
+  user        User     @relation(fields: [userId], references: [id], onDelete: Restrict)
+
+  @@id([userId, role])
+  @@map("user_roles")
+}
+
+model SystemCheck {
+  id        String   @id @default(uuid()) @db.Uuid
+  key       String   @unique
+  value     String
+  updatedAt DateTime @updatedAt @map("updated_at") @db.Timestamptz(3)
+
+  @@map("system_checks")
+}

@@ -1,0 +1,40 @@
+{
+  "name": "fitconnect",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.18.0",
+  "engines": {
+    "node": ">=24.22.3 <25",
+    "pnpm": "12.18.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "setup:local": "node scripts/setup-local.mjs",
+    "lint": "eslint .",
+    "format:check": "prettier --check apps packages scripts tests \"*.json\" \"*.ts\" \"*.js\" .github/workflows/ci.yml compose.yaml pnpm-workspace.yaml README.md",
+    "typecheck": "pnpm --filter @fitconnect/shared build && pnpm --filter @fitconnect/api db:generate && pnpm -r typecheck && tsc -p tsconfig.tools.json",
+    "test:unit": "vitest run --config vitest.config.ts",
+    "test:integration": "node scripts/test-integration.mjs",
+    "test:e2e": "playwright test",
+    "build": "pnpm -r build",
+    "db:generate": "pnpm --filter @fitconnect/api db:generate",
+    "db:validate": "pnpm --filter @fitconnect/api db:validate",
+    "db:migrate:deploy": "pnpm --filter @fitconnect/api db:migrate:deploy",
+    "db:seed": "pnpm --filter @fitconnect/api db:seed"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.0",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.65.0",
+    "@types/node": "24.19.2",
+    "eslint": "10.14.0",
+    "globals": "17.14.0",
+    "playwright-core": "1.65.0",
+    "prettier": "3.10.1",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.72.2",
+    "vitest": "5.1.0"
+  }
+}
